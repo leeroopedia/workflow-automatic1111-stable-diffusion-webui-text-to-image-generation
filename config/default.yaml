@@ -1,0 +1,54 @@
+# Default configuration for text-to-image generation
+# Based on AUTOMATIC1111 Stable Diffusion WebUI defaults
+
+# Model settings
+model:
+  checkpoint: "stable-diffusion-v1-5/stable-diffusion-v1-5"  # HuggingFace model ID or local path
+  vae: null  # Optional external VAE path (null = use checkpoint's VAE)
+  dtype: "float16"  # Model precision: float16, bfloat16, float32
+  device: "cuda"  # Device: cuda, cpu, mps
+
+# Prompt settings
+prompt:
+  positive: "a beautiful landscape with mountains and a lake, highly detailed, 8k"
+  negative: "blurry, low quality, distorted, deformed"
+  styles: []  # Optional style presets to apply
+
+# Sampling settings
+sampling:
+  sampler: "DPM++ 2M"  # Sampler name (Euler, Euler a, DPM++ 2M, DPM++ 2M Karras, DDIM, etc.)
+  scheduler: "karras"  # Noise schedule: karras, exponential, normal, sgm_uniform
+  steps: 20  # Number of denoising steps
+  cfg_scale: 7.0  # Classifier-Free Guidance scale (1.0 = no guidance, 7.0 = standard)
+
+# Image settings
+image:
+  width: 512  # Output width (must be divisible by 8)
+  height: 512  # Output height (must be divisible by 8)
+  batch_size: 1  # Images per batch
+  batch_count: 1  # Number of batches (n_iter)
+  seed: -1  # Random seed (-1 = random)
+
+# High-resolution fix settings
+hires_fix:
+  enabled: false  # Enable two-pass high-res generation
+  scale: 2.0  # Upscale factor
+  upscaler: "Latent"  # Upscaler: Latent, Lanczos, Nearest
+  steps: 0  # HR pass steps (0 = same as first pass)
+  denoising_strength: 0.7  # How much to re-denoise (0.0 = no change, 1.0 = full)
+  prompt: ""  # Optional different prompt for HR pass (empty = same as first pass)
+  negative_prompt: ""  # Optional different negative prompt for HR pass
+
+# Post-processing settings
+postprocessing:
+  face_restoration: false  # Enable face restoration
+  face_restoration_model: "CodeFormer"  # CodeFormer or GFPGAN
+  codeformer_weight: 0.5  # CodeFormer fidelity (0.0 = quality, 1.0 = fidelity)
+  color_correction: false  # Apply color correction
+
+# Output settings
+output:
+  directory: "outputs"  # Output directory
+  format: "png"  # Image format: png, jpg, webp
+  save_metadata: true  # Embed generation parameters in image
+  filename_pattern: "[seed]-[sampler]-[steps]"  # Filename pattern
